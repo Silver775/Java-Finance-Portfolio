@@ -1,0 +1,28 @@
+# Maven build output
+target/
+*.class
+
+# Runtime output (keep directories in Git)
+**/output/*
+!**/output/.gitkeep
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Logs
+*.log
+
+# IDE and editor files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.apt_generated/
+.sts4-cache/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,38 @@
+name: FINROUTE - build and test
+
+on:
+  push:
+    paths:
+      - 'FINROUTE/**'
+      - '.github/workflows/finroute-ci.yml'
+  pull_request:
+    paths:
+      - 'FINROUTE/**'
+      - '.github/workflows/finroute-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  finroute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build FINROUTE
+        run: bash ./build.sh
+        working-directory: FINROUTE
+
+      - name: Run quality gates
+        run: bash ./check.sh
+        working-directory: FINROUTE
